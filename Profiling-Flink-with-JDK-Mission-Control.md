@@ -1,3 +1,4 @@
+## The Setup
 Profiling is a powerful way of understanding what's going on inside a Flink process. This allows one to troubleshoot issues in depth as the process is running or just clarify understanding of Flink concepts like tasks, slots and parallelism etc.
 
 ```
