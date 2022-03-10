@@ -1,4 +1,3 @@
-## The Setup
 Profiling is a powerful way of understanding what's going on inside a Flink process. This allows one to troubleshoot issues in depth as the process is running or just clarify understanding of Flink concepts like tasks, slots and parallelism etc.
 
 ```
@@ -46,6 +45,6 @@ See the [Useful References](#useful-references) section for further
 resources on using JMC.
 
 
-## Useful References
+# Useful References
 
 [JDK Mission Control Tutorials](https://github.com/thegreystone/jmc-tutorial) - These tutorials provide plenty of examples and material to help you learn JDK Mission Control
