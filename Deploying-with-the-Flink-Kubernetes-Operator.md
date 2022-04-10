@@ -4,13 +4,13 @@ In this how-to we'll take everything from the main readme and deploy it on Minik
 ## Pre-requisites
 
 #### Resources
-Minikube itself has minimum requirements of,
+For Minikube itself we'll need,
 
-* 2 CPUs or more
-* 2GB of free memory
-* 20GB of free disk space
+* 2 CPUs or more (default)
+* 4GB of free memory. The default it 2GB.
+* 20GB of free disk space (default)
 
-However with everything we'll be doing this is a fairly memory intensive setup. I'd recommend no less than 32GB of RAM. 
+However given everything we'll be doing this is a fairly memory intensive setup. I'd recommend no less than 32GB of RAM. 
 
 #### Verify Vt-x Support
 First, let's make sure that virtualization is supported. It's enabled by default on MacOS these days.
@@ -37,7 +37,7 @@ brew install helm
 
 #### Start Minikube
 
-1. Run `minikube start`
+1. Run `minikube start --memory=4096`
 
     Once this command finishes you should see output like this,
 
