@@ -121,11 +121,14 @@ Install the [certificate manager](https://github.com/cert-manager/cert-manager) 
     ```
     kubectl get pods | grep -E --color 'flink-kubernetes-operator'    
     ```
+#### Deploy the Job
+
 
 
 References:
 * https://minikube.sigs.k8s.io/docs/handbook/
 * https://helm.sh/docs/
+* [Cert Manager for Kube](https://github.com/cert-manager/cert-manager) - A Kubernetes add-on to automate the management and issuance of TLS certificates from various issuing sources.
 * https://github.com/bitnami/charts/tree/master/bitnami/kafka/#installing-the-chart
 * https://ricardo-aires.github.io/helm-charts/charts/schema-registry/
 * https://github.com/provectus/kafka-ui/blob/master/charts/kafka-ui/README.md
