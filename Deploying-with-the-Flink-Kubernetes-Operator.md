@@ -66,6 +66,8 @@ brew install helm
 
 For more on Minikube checkout the [Minikube Handbook](https://minikube.sigs.k8s.io/docs/handbook/)
 
+
+
 #### Install Kafka Infrastructure
 
 1. First, we'll start up a Kafka cluster with three brokers,
@@ -98,8 +100,27 @@ Checkout the [Bitnami Helm chart for Kafka](https://github.com/bitnami/charts/tr
 
 ## Deploying the App
 
-[TBD]
+#### Install Cert Manager
 
+Install the [certificate manager](https://github.com/cert-manager/cert-manager) on your Kubernetes cluster to enable adding the webhook component 
+
+
+    kubectl create -f https://github.com/jetstack/cert-manager/releases/download/v1.7.1/cert-manager.yaml
+
+
+#### Install the Operator
+1. Now you can deploy the latest stable Flink Kubernetes Operator version using the included Helm chart:
+
+    ```
+    helm repo add flink-operator-repo https://downloads.apache.org/flink/flink-kubernetes-operator-0.1.0/
+    helm install flink-kubernetes-operator flink-operator-repo/flink-kubernetes-operator
+    ```
+
+2. Verify the operator is installed and running 
+
+    ```
+    kubectl get pods | grep -E --color 'flink-kubernetes-operator'    
+    ```
 
 
 References:
