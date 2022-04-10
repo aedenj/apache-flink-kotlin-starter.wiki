@@ -128,7 +128,8 @@ You can [reuse the Docker daemon inside Minikube cluster](https://minikube.sigs.
 1. Run `eval $(minikube docker-env)` to point your terminal to use the docker daemon inside Minikube.
 1. To verify your terminal is using Minikube’s docker-env run `echo $MINIKUBE_ACTIVE_DOCKERD` which should echo the value `minikube`
 1. Run `docker build -t apache-flink-kotlin-starter:1.0 .` to build the image that will be used for the Flink cluster
-1. Deploy `kubectl apply -f kubernetes/flink-deploy.yaml`
+1. Deploy `kubectl apply -f kubernetes/flink-deploy.yaml` 
+1. Now to view the Flink UI run `kubectl port-forward svc/flink-kotlin-starter-rest 8081`. Open up a browser and navigate to `http://localhost:8081`
 
 To delete the deployment just run,
 
