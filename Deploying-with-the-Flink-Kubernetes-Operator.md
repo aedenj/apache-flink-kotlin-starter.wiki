@@ -123,7 +123,19 @@ Install the [certificate manager](https://github.com/cert-manager/cert-manager) 
     ```
 #### Deploy the Job
 
+You can [reuse the Docker daemon inside Minikube cluster](https://minikube.sigs.k8s.io/docs/handbook/pushing/#1-pushing-directly-to-the-in-cluster-docker-daemon-docker-env). This means you don’t have to build on your host machine and push the image into a docker registry. You can just build inside the same docker daemon as Minikube which speeds up local experiments.
 
+1. Run `eval $(minikube docker-env)` to point your terminal to use the docker daemon inside Minikube.
+1. To verify your terminal is using Minikube’s docker-env run `echo $MINIKUBE_ACTIVE_DOCKERD` which should echo the value `minikube`
+1. Run `docker build -t apache-flink-kotlin-starter:1.0 .` to build the image that will be used for the Flink cluster
+1.
+1. Deploy `kubectl apply -f kubernetes/flink-deploy.yaml`
+
+To delete the deployment just run,
+
+```
+kubectl delete flinkdeployment/flink-kotlin-starter
+```
 
 References:
 * https://minikube.sigs.k8s.io/docs/handbook/
@@ -132,4 +144,5 @@ References:
 * https://github.com/bitnami/charts/tree/master/bitnami/kafka/#installing-the-chart
 * https://ricardo-aires.github.io/helm-charts/charts/schema-registry/
 * https://github.com/provectus/kafka-ui/blob/master/charts/kafka-ui/README.md
+* [Pushing images to Minikube](https://minikube.sigs.k8s.io/docs/handbook/pushing/#1-pushing-directly-to-the-in-cluster-docker-daemon-docker-env)
 
