@@ -93,6 +93,8 @@ helm install kafka-ui kafka-ui/kafka-ui --set envs.config.KAFKA_CLUSTERS_0_NAME=
     --set envs.config.KAFKA_CLUSTERS_0_SCHEMAREGISTRY=http://kafka-schema-registry:8085
 ```
 
+`kubectl port-forward svc/kafka-ui 8080:80`
+
 Checkout the [Bitnami Helm chart for Kafka](https://github.com/bitnami/charts/tree/master/bitnami/kafka/#) to learn more.
 
 
