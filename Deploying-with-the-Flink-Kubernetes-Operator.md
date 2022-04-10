@@ -4,8 +4,13 @@ In this how-to we'll take everything from the main readme and deploy it on Minik
 ## Pre-requisites
 
 #### Resources
+Minikube itself has minimum requirements of,
 
-This is a fairly memory intensive setup so it's recommended that you have at least 32GB of RAM. However the more the better.
+* 2 CPUs or more
+* 2GB of free memory
+* 20GB of free disk space
+
+However with everything we'll be doing this is a fairly memory intensive setup. I'd recommend no less than 32GB of RAM. 
 
 #### Verify Vt-x Support
 First, let's make sure that virtualization is supported. It's enabled by default on MacOS these days.
@@ -32,56 +37,67 @@ brew install helm
 
 #### Start Minikube
 
-At a terminal run, 
+Open up a terminal and,
 
-```
-minikube start 
-```
+1. Run `minikube start`
 
-Once this command finishes you should see output like this,
+    Once this command finishes you should see output like this,
 
-<img width="750" alt="Screen Shot 2022-04-09 at 3 45 51 PM" src="https://user-images.githubusercontent.com/193116/162593978-60a48520-8dea-49de-bc15-fc5751ef9c4d.png">
+    <img width="750" alt="Screen Shot 2022-04-09 at 3 45 51 PM" src="https://user-images.githubusercontent.com/193116/162593978-60a48520-8dea-49de-bc15-fc5751ef9c4d.png">
 
+2. Next let's verify the cluster status by running `minikube status`. If everything went well you should see output similar to,
+    ```
+    minikube
+    type: Control Plane
+    host: Running
+    kubelet: Running
+    apiserver: Running
+    kubeconfig: Configured
+    ```
 
-You can check on the status of the Minikube cluster by running
-```
-minikube status
-```
-If everything went well you should see output similar to,
-```
-minikube
-type: Control Plane
-host: Running
-kubelet: Running
-apiserver: Running
-kubeconfig: Configured
-```
+3. Run `minikube addons enable metrics-server`. While using running Minikube it's helpful to be generally aware what kind of resources the deployments are taking up. On completion you should see output like this,
 
-And finally, we run a dashboard that will allow us to see the resources and configuration of our cluster by running,
-```
-minikube dashboard 
-```
+   
+    ```
+    ▪ Using image k8s.gcr.io/metrics-server/metrics-server:v0.4.2
+    🌟  The 'metrics-server' addon is enabled
+    ```
+
+4. Finally run, `minikube dashboard`. A browser tab launch containing a dashboard that will allow us to see the resources and configuration of our cluster 
+
 
 For more on Minikube checkout the [Minikube Handbook](https://minikube.sigs.k8s.io/docs/handbook/)
 
 #### Install Kafka Infrastructure
 
+First, we'll start up a Kafka cluster with three brokers,
+
 ```
-helm repo add bitnami https://charts.bitnami.com/bitnami
-helm install my-release bitnami/kafka
+helm repo add bitnami https://charts.bitnami.com/bitnami;
+helm install kafka-cluster --set replicaCount=3 bitnami/kafka;
 ```
 
+Next, we will start the confluent schema registry
 ```
 helm repo add rhcharts https://ricardo-aires.github.io/helm-charts/
-helm install kafka --set kafka.enabled=false --set kafka.bootstrapServers="PLAINTEXT://my-release-kafka-headless:9092" --set servers.kafka.port=8085  rhcharts/schema-registry
+helm install kafka-schema-registry --set kafka.enabled=false --set kafka.bootstrapServers="PLAINTEXT://kafka-cluster-headless:9092" \
+    --set port=8085 rhcharts/schema-registry
 ```
 
-
+And the last piece of Kafka infrastructure we're going to setup is a schema registry,
 ```
-helm repo add kafka-ui https://provectus.github.io/kafka-ui
-helm install kafka-ui kafka-ui/kafka-ui --set envs.config.KAFKA_CLUSTERS_0_NAME=my-kafka --set envs.config.KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS=my-release-kafka-headless:9092 --set envs.config.KAFKA_CLUSTERS_0_ZOOKEEPER=my-release-zookeeper-headless:2181 --set envs.config.KAFKA_CLUSTERS_0_SCHEMAREGISTRY=http://kafka-schema-registry:8085
-
+helm repo add kafka-ui https://provectus.github.io/kafka-ui;
+helm install kafka-ui kafka-ui/kafka-ui --set envs.config.KAFKA_CLUSTERS_0_NAME=local \
+    --set envs.config.KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS=kafka-cluster-headless:9092 \
+    --set envs.config.KAFKA_CLUSTERS_0_ZOOKEEPER=kafka-cluster-zookeeper-headless:2181 \
+    --set envs.config.KAFKA_CLUSTERS_0_SCHEMAREGISTRY=http://kafka-schema-registry:8085
 ```
+
+Checkout the [Bitnami Helm chart for Kafka](https://github.com/bitnami/charts/tree/master/bitnami/kafka/#) to learn more.
+
+
+
+
 
 ## Deploying the App
 
