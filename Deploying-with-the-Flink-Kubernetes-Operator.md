@@ -37,8 +37,6 @@ brew install helm
 
 #### Start Minikube
 
-Open up a terminal and,
-
 1. Run `minikube start`
 
     Once this command finishes you should see output like this,
@@ -93,18 +91,14 @@ helm install kafka-ui kafka-ui/kafka-ui --set envs.config.KAFKA_CLUSTERS_0_NAME=
     --set envs.config.KAFKA_CLUSTERS_0_SCHEMAREGISTRY=http://kafka-schema-registry:8085
 ```
 
-`kubectl port-forward svc/kafka-ui 8080:80`
+Now to view the Kafka UI run `kubectl port-forward svc/kafka-ui 8080:80` then open up a browser and navigate to `http://localhost:8080/`
 
 Checkout the [Bitnami Helm chart for Kafka](https://github.com/bitnami/charts/tree/master/bitnami/kafka/#) to learn more.
 
 
-
-
-
 ## Deploying the App
 
-
-
+[TBD]
 
 
 
@@ -112,6 +106,6 @@ References:
 * https://minikube.sigs.k8s.io/docs/handbook/
 * https://helm.sh/docs/
 * https://github.com/bitnami/charts/tree/master/bitnami/kafka/#installing-the-chart
-* https://github.com/provectus/kafka-ui/blob/master/charts/kafka-ui/README.md
 * https://ricardo-aires.github.io/helm-charts/charts/schema-registry/
+* https://github.com/provectus/kafka-ui/blob/master/charts/kafka-ui/README.md
 
