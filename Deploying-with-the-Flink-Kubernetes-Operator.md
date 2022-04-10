@@ -68,30 +68,30 @@ For more on Minikube checkout the [Minikube Handbook](https://minikube.sigs.k8s.
 
 #### Install Kafka Infrastructure
 
-First, we'll start up a Kafka cluster with three brokers,
+1. First, we'll start up a Kafka cluster with three brokers,
 
-```
-helm repo add bitnami https://charts.bitnami.com/bitnami;
-helm install kafka-cluster --set replicaCount=3 bitnami/kafka;
-```
+    ```
+    helm repo add bitnami https://charts.bitnami.com/bitnami;
+    helm install kafka-cluster --set replicaCount=3 bitnami/kafka;
+    ```
 
-Next, we will start the confluent schema registry
-```
-helm repo add rhcharts https://ricardo-aires.github.io/helm-charts/
-helm install kafka-schema-registry --set kafka.enabled=false --set kafka.bootstrapServers="PLAINTEXT://kafka-cluster-headless:9092" \
-    --set port=8085 rhcharts/schema-registry
-```
+2. Next, we will start the confluent schema registry
+    ```
+    helm repo add rhcharts https://ricardo-aires.github.io/helm-charts/
+    helm install kafka-schema-registry --set kafka.enabled=false --set kafka.bootstrapServers="PLAINTEXT://kafka-cluster-headless:9092" \
+        --set port=8085 rhcharts/schema-registry
+    ```
 
-And the last piece of Kafka infrastructure we're going to setup is a schema registry,
-```
-helm repo add kafka-ui https://provectus.github.io/kafka-ui;
-helm install kafka-ui kafka-ui/kafka-ui --set envs.config.KAFKA_CLUSTERS_0_NAME=local \
-    --set envs.config.KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS=kafka-cluster-headless:9092 \
-    --set envs.config.KAFKA_CLUSTERS_0_ZOOKEEPER=kafka-cluster-zookeeper-headless:2181 \
-    --set envs.config.KAFKA_CLUSTERS_0_SCHEMAREGISTRY=http://kafka-schema-registry:8085
-```
+3. And the last piece of Kafka infrastructure we're going to setup is a schema registry,
+    ```
+    helm repo add kafka-ui https://provectus.github.io/kafka-ui;
+    helm install kafka-ui kafka-ui/kafka-ui --set envs.config.KAFKA_CLUSTERS_0_NAME=local \
+        --set envs.config.KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS=kafka-cluster-headless:9092 \
+        --set envs.config.KAFKA_CLUSTERS_0_ZOOKEEPER=kafka-cluster-zookeeper-headless:2181 \
+        --set envs.config.KAFKA_CLUSTERS_0_SCHEMAREGISTRY=http://kafka-schema-registry:8085
+    ```
 
-Now to view the Kafka UI run `kubectl port-forward svc/kafka-ui 8080:80` then open up a browser and navigate to `http://localhost:8080/`
+4. Now to view the Kafka UI run `kubectl port-forward svc/kafka-ui 8080:80` then open up a browser and navigate to `http://localhost:8080/`
 
 Checkout the [Bitnami Helm chart for Kafka](https://github.com/bitnami/charts/tree/master/bitnami/kafka/#) to learn more.
 
