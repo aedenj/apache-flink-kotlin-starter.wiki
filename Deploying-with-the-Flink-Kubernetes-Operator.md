@@ -1,4 +1,4 @@
-In this how-to we'll take everything from the main readme and deploy it on Minikube and use the community supported [Flink Kubernetes Operator](https://github.com/apache/flink-kubernetes-operator) to deploy the starter application. 
+In this how-to we'll use community supported [Flink Kubernetes Operator](https://github.com/apache/flink-kubernetes-operator) to deploy the starter application on Minikube. 
 
 
 ## Pre-requisites
@@ -146,7 +146,7 @@ References:
 * https://minikube.sigs.k8s.io/docs/handbook/
 * https://helm.sh/docs/
 * [Cert Manager for Kube](https://github.com/cert-manager/cert-manager) - A Kubernetes add-on to automate the management and issuance of TLS certificates from various issuing sources.
-* https://github.com/bitnami/charts/tree/master/bitnami/kafka/#installing-the-chart
+* [Bitnami Helm Chart for Kafka](https://github.com/bitnami/charts/tree/master/bitnami/kafka/#installing-the-chart) bootstraps a Kafka deployment on a Kubernetes cluster using the Helm package manager. 
 * https://ricardo-aires.github.io/helm-charts/charts/schema-registry/
 * https://github.com/provectus/kafka-ui/blob/master/charts/kafka-ui/README.md
 * [Pushing images to Minikube](https://minikube.sigs.k8s.io/docs/handbook/pushing/#1-pushing-directly-to-the-in-cluster-docker-daemon-docker-env)
