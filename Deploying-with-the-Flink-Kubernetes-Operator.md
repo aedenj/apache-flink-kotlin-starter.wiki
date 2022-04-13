@@ -37,7 +37,7 @@ brew install helm
 
 #### Start Minikube
 
-1. Run `minikube start --memory=4096`
+1. Run `minikube start --memory=4096 `
 
     Once this command finishes you should see output like this,
 
@@ -140,6 +140,15 @@ To delete the deployment just run,
 
 ```
 kubectl delete flinkdeployment/flink-kotlin-starter
+```
+
+## Cleaning Up
+
+If you'd like to purge everything run,
+
+```
+minikube stop
+minikube delete --all --purge
 ```
 
 References:
