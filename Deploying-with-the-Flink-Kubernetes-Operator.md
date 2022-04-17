@@ -37,7 +37,7 @@ brew install helm
 
 #### Start Minikube
 
-1. Run `minikube start --memory=4096 `
+1. Run `minikube start --memory=4096 --alsologtostderr --v=2`
 
     Once this command finishes you should see output like this,
 
