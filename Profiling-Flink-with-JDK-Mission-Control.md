@@ -4,13 +4,13 @@ Profiling is a powerful way of understanding what's going on inside a Flink proc
 brew install --cask --appdir="~/Applications" jdk-mission-control`
 ```
 
-To observe the standalone process,
+### Observing the Standalone Process
 1. Run the job using `make run`
 2. Open Java Mission Control (JMC)
 3. Expand the dashboard if needed and double-click on the node
 `apache.flink.kotlin.starter.FlinkAppKt > MBean Server`
 
-To observe the job cluster,
+### Observing the Job Cluster
 1. Add the following to `flink-conf.yaml`
 ```
 env.java.opts: -Dcom.sun.management.jmxremote -Dcom.sun.management.jmxremote.local.only=false -Dcom.sun.management.jmxremote.authenticate=false -Dcom.sun.management.jmxremote.ssl=false -Dcom.sun.management.jmxremote.host=0.0.0.0 -Djava.rmi.server.hostname=0.0.0.0
