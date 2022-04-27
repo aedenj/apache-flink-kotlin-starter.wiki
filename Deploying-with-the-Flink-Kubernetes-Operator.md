@@ -1,4 +1,4 @@
-In this How-To we'll use the community supported [Flink Kubernetes Operator](https://github.com/apache/flink-kubernetes-operator) to deploy the starter application on Minikube. 
+In this How-To we'll use the community supported [Flink Kubernetes Operator](https://github.com/apache/flink-kubernetes-operator) to deploy the starter application on Minikube. Furthermore this setup is useful as an all around playground for understanding and developing Flink jobs against Kubernetes. 
 
 
 ## Pre-requisites
@@ -44,8 +44,6 @@ removes the need to use minikube tunnel or port forwarding to expose multiple Ka
 
 1. Run `minikube start --memory=4096 --alsologtostderr --v=2 --driver=hyperkit --container-runtime=docker`. Hypervisor requires escalated privileges so enter your password when prompted.
 
-    Once this command finishes you should see output like this,
-
 
 2. Next let's verify the cluster status by running `minikube status`. If everything went well you should see output similar to,
     ```
@@ -64,12 +62,6 @@ removes the need to use minikube tunnel or port forwarding to expose multiple Ka
     ▪ Using image k8s.gcr.io/metrics-server/metrics-server:v0.4.2
     🌟  The 'metrics-server' addon is enabled
     ```
-
-4. Next run `minikube addons enable ingress`. This sets up the [ingress controller for Minikube](https://kubernetes.io/docs/tasks/access-application-cluster/ingress-minikube/), which is useful for managing routing for various admin tools.
-
-5. Finally run, `minikube dashboard`. A browser tab launch containing a dashboard that will allow us to see the resources and configuration of our cluster 
-
-
 For more on Minikube checkout the [Minikube Handbook](https://minikube.sigs.k8s.io/docs/handbook/)
 
 #### Install Cert Manager
@@ -78,6 +70,21 @@ Install the [certificate manager](https://github.com/cert-manager/cert-manager) 
 
 
     kubectl create -f https://github.com/jetstack/cert-manager/releases/download/v1.7.1/cert-manager.yaml
+
+
+#### Setting Up Ingress
+
+Now we'll set up the [ingress controller for Minikube](https://kubernetes.io/docs/tasks/access-application-cluster/ingress-minikube/), which is useful for managing routing for various admin tools. 
+
+1. Run `minikube addons enable ingress`. Since we're using the Hyperkit driver this will deploy the Nginx service as NodePort and point the Minikube IP to the Ingress directly.  To test it out run `curl http://$(minikube ip)`
+
+2. Run `minikube addons enable ingress-dns` 
+
+#### Setting Up K8s Dashboard via Ingress
+
+5. Finally run, `minikube dashboard`. A browser tab launch containing a dashboard that will allow us to see the resources and configuration of our cluster 
+
+
 
 
 
