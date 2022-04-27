@@ -1,7 +1,9 @@
-In this how-to we'll use community supported [Flink Kubernetes Operator](https://github.com/apache/flink-kubernetes-operator) to deploy the starter application on Minikube. 
+In this How-To we'll use the community supported [Flink Kubernetes Operator](https://github.com/apache/flink-kubernetes-operator) to deploy the starter application on Minikube. 
 
 
 ## Pre-requisites
+
+This setup developed under on **MacOS 12.3**. Most of the instructions will work on Linux. As far as Windows I have no idea. 
 
 #### Resources
 For Minikube itself we'll need,
@@ -37,11 +39,13 @@ brew install helm
 
 #### Start Minikube
 
-1. Run `minikube start --memory=4096 --alsologtostderr --v=2`
+Due to the limitations of [Docker Desktop for Mac](https://docs.docker.com/desktop/mac/networking/#known-limitations-use-cases-and-workarounds) you cannot see a docker0 interface on the host. This interface is actually within the virtual machine. Using the HyperKit driver
+removes the need to use minikube tunnel or port forwarding to expose multiple Kafka brokers to the host. 
+
+1. Run `minikube start --memory=4096 --alsologtostderr --v=2 --driver=hyperkit --container-runtime=docker`. Hypervisor requires escalated privileges so enter your password when prompted.
 
     Once this command finishes you should see output like this,
 
-    <img width="750" alt="Screen Shot 2022-04-09 at 3 45 51 PM" src="https://user-images.githubusercontent.com/193116/162593978-60a48520-8dea-49de-bc15-fc5751ef9c4d.png">
 
 2. Next let's verify the cluster status by running `minikube status`. If everything went well you should see output similar to,
     ```
@@ -61,7 +65,9 @@ brew install helm
     🌟  The 'metrics-server' addon is enabled
     ```
 
-4. Finally run, `minikube dashboard`. A browser tab launch containing a dashboard that will allow us to see the resources and configuration of our cluster 
+4. Next run `minikube addons enable ingress`. This sets up the [ingress controller for Minikube](https://kubernetes.io/docs/tasks/access-application-cluster/ingress-minikube/), which is useful for managing routing for various admin tools.
+
+5. Finally run, `minikube dashboard`. A browser tab launch containing a dashboard that will allow us to see the resources and configuration of our cluster 
 
 
 For more on Minikube checkout the [Minikube Handbook](https://minikube.sigs.k8s.io/docs/handbook/)
