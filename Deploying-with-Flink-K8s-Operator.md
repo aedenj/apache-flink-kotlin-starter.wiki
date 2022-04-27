@@ -1,4 +1,4 @@
-(In Progress - You can stumble through it and it should work, but currently under refinement)
+**(In Progress - You can stumble through it and it should work, but currently under refinement)**
 
 In this How-To we'll use the community supported [Flink Kubernetes Operator](https://github.com/apache/flink-kubernetes-operator) to deploy the starter application on Minikube. Furthermore this setup is useful as an all around playground for understanding and developing Flink jobs against Kubernetes. 
 
