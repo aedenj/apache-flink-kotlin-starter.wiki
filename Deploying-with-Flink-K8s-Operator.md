@@ -1,11 +1,11 @@
 **(In Progress - You can stumble through it and it should work, but currently under refinement)**
 
-In this How-To we'll use the community supported [Flink Kubernetes Operator](https://github.com/apache/flink-kubernetes-operator) to deploy the starter application on Minikube. Furthermore this setup is useful as an all around playground for understanding and developing Flink jobs against Kubernetes. 
+In this how-to we'll use the community supported [Flink Kubernetes Operator](https://github.com/apache/flink-kubernetes-operator) to deploy the starter application on Minikube. Furthermore this setup is useful as an all around playground for understanding, developing and operating Flink jobs against Kubernetes. 
 
 
 ## Pre-requisites
 
-This setup developed under on **MacOS 12.3**. Most of the instructions will work on Linux. As far as Windows I have no idea. 
+This setup was developed on **MacOS 12.3**. Most of the instructions will work on Linux. As far as Windows I have no idea. 
 
 #### Resources
 For Minikube itself we'll need,
@@ -41,8 +41,7 @@ brew install helm
 
 #### Start Minikube
 
-Due to the limitations of [Docker Desktop for Mac](https://docs.docker.com/desktop/mac/networking/#known-limitations-use-cases-and-workarounds) you cannot see a docker0 interface on the host. This interface is actually within the virtual machine. Using the HyperKit driver
-removes the need to use minikube tunnel or port forwarding to expose multiple Kafka brokers to the host. 
+Due to the limitations of [Docker Desktop for Mac](https://docs.docker.com/desktop/mac/networking/#known-limitations-use-cases-and-workarounds) you cannot see a `docker0` interface on the host. This interface is actually within the virtual machine. Using the HyperKit driver removes the need to use minikube tunnel or port forwarding to expose multiple Kafka brokers to the host. 
 
 1. Run `minikube start --memory=4096 --alsologtostderr --v=2 --driver=hyperkit --container-runtime=docker`. Hypervisor requires escalated privileges so enter your password when prompted.
 
@@ -78,9 +77,9 @@ Install the [certificate manager](https://github.com/cert-manager/cert-manager) 
 
 Now we'll set up the [ingress controller for Minikube](https://kubernetes.io/docs/tasks/access-application-cluster/ingress-minikube/), which is useful for managing routing for various admin tools. 
 
-1. Run `minikube addons enable ingress`. Since we're using the Hyperkit driver this will deploy the Nginx service as NodePort and point the Minikube IP to the Ingress directly.  To test it out run `curl http://$(minikube ip)`
+1. Run `minikube addons enable ingress`. Since we're using the Hyperkit driver this will deploy the Nginx service as NodePort and point the Minikube IP to the Ingress directly.  To test it out run `curl http://$(minikube ip)`. You should see a 404 in HTML markup.
 
-2. Run `minikube addons enable ingress-dns` 
+2. Run `minikube addons enable ingress-dns`. 
 
 #### Setting Up K8s Dashboard via Ingress
 
