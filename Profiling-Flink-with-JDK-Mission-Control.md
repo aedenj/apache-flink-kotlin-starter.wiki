@@ -44,6 +44,14 @@ Note that this setup currently only works with one task manager.
 See the [Useful References](#useful-references) section for further
 resources on using JMC.
 
+# Troubleshooting 
+
+### Connection Test Fails in JMC
+
+Some of the common reasons for this are, 
+
+* Another program is using the mapped port. Verify this is not the case by inspecting the output of running `sudo lsof -i -n -P | grep TCP`.  
+* The port exposed to the host has to be the same as the port set in the setting `-Dcom.sun.management.jmxremote.rmi.port=XXXX`. Meaning your can't do port mappings like `50123:9010`, which also rules out using Docker ephemeral ports. This is due to the nature of the handshake in RMI. 
 
 # References
 
