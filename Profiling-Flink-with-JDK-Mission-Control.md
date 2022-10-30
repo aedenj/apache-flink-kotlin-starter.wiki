@@ -52,11 +52,11 @@ Some of the common reasons for this are,
 
 * Another program is using the mapped port. Verify this is not the case by inspecting the output of running `sudo lsof -i -n -P | grep TCP`.  
 * The port exposed to the host has to be the same as the port set in the setting,
-```
--Dcom.sun.management.jmxremote.rmi.port=XXXX`
-```
-Meaning you can't do port mappings like `50123:9900`, which also rules out using Docker 
-ephemeral ports. This is due to the nature of the handshake in RMI. 
+  ```
+  -Dcom.sun.management.jmxremote.rmi.port=XXXX`
+  ```
+  Meaning you can't do port mappings like `50123:9900`, which also rules out using Docker 
+  ephemeral ports. This is due to the nature of the handshake in RMI. 
 
 # References
 
